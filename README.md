@@ -5,9 +5,6 @@ CS541 Database Systems final project, Edward Simpson, SUNY Poly, Fall 2026.
 
 The project stores every weight of every training snapshot as a row in SQLite, runs TDA on the weights
 and on the networks' activations, saves every result back to the database, and compares networks with SQL.
-It covers 19 networks, from a 1,184-weight MLP to language models with 28 million weights.
-
-The full write-up is the report page: [`website/CS541/Final_Project/index.html`](website/CS541/Final_Project/index.html).
 
 ## Setup
 
@@ -15,31 +12,20 @@ The full write-up is the report page: [`website/CS541/Final_Project/index.html`]
 pip install -r requirements.txt
 ```
 
-Optional: `torch` builds the CNN, `transformers` downloads the language models, and `gudhi` adds ring counts.
-
 ## Running it
 
-Network weights are not in the repo. Build them first:
+Network weights are not in the repo. Build them first, then analyze:
 
 ```
-python networks/train_networks.py            # build every missing network (downloads the language models)
-python networks/train_networks.py --sweeps   # also the size-sweep versions
-```
-
-Then analyze:
-
-```
-python run/analyze_network.py networks/medium   # one network
+python run/analyze_network.py /path/to/network   # one network
 python run/analyze_all.py                       # every network, then the report and figures
 ```
 
 ## What's in the repo
 
 ```
-networks/   one folder per network, each with a train_<name>.py that builds or downloads it
-run/        analysis only: analyze_network.py, analyze_all.py, null_models.py, make_report.py, figures.py
+run/        analysis only: analyze_network.py, analyze_all.py, null_models.py, make_report.py,figures.py
 tdann/      the library: filtrations, topology, SQLite storage, and the SQL schema and queries (tdann/sql/)
-website/    the report page
 outputs/    created by the analysis: one run.db per network, results.db, summary.txt, figures/
 ```
 
@@ -54,7 +40,7 @@ For each network, `run/analyze_network.py` handles one snapshot at a time:
 
 `run/make_report.py` then combines every run into `outputs/results.db` and draws the figures.
 
-The schema is in `tdann/sql/network_schema.sql` (14 tables). The `weight` table has one row per weight,
+The schema is in `tdann/sql/network_schema.sql`. The `weight` table has one row per weight,
 keyed by (network, snapshot, layer, input unit, output unit). The named report queries are in
 `tdann/sql/network_queries.sql`.
 
