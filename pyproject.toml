@@ -1,0 +1,26 @@
+[project]
+name = "tdann"
+version = "1.0.0"
+description = "Topological data analysis of neural network weights stored in SQLite (CS541 project)"
+authors = [{ name = "Edward Simpson" }]
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy", "ripser", "scikit-learn", "matplotlib"]
+
+[project.optional-dependencies]
+gudhi = ["gudhi"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["tdann"]
+
+[tool.setuptools.package-data]
+tdann = ["sql/*.sql"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

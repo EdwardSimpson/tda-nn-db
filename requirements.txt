@@ -1,0 +1,6 @@
+numpy
+ripser
+scipy
+scikit-learn
+matplotlib
+# optional: torch (to build networks/mnist_cnn), transformers (to download the language models), gudhi (ring counts in receptive fields)

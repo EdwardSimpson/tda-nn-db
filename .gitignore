@@ -1,0 +1,30 @@
+# databases and analysis output
+*.db
+
+# network weights (rebuilt or downloaded by: python networks/train_networks.py)
+networks/**/*.npz
+networks/**/*.pt
+networks/**/*.pth
+networks/**/*.bin
+networks/**/*.safetensors
+networks/mnist_cnn/data/
+networks/*_x*/
+networks/very_large/*
+!networks/very_large/train_very_large.py
+networks/pythia_14m_seed*/*
+!networks/pythia_14m_seed*/train_*.py
+networks/tinystories_*/*
+!networks/tinystories_*/train_*.py
+
+# tests and demos
+tests/
+examples/
+tdann/samples.py
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+*.egg-info/
+.pytest_cache/
