@@ -1,0 +1,9 @@
+{
+  "run_name": "medium",
+  "network": "networks/medium",
+  "epochs": "all",
+  "p": 2,
+  "stable_tolerance": 0.01,
+  "show_rows": 5,
+  "output_dir": "outputs"
+}
